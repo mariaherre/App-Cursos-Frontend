@@ -1,24 +1,22 @@
-import logo from './logo.svg';
-import './App.css';
+import {BrowserRouter, Routes, Route} from 'react-router-dom';
+import ListaCursos  from './pages/ListaCursos';
+import CrearCurso from './pages/CrearCurso';
+import UpdateCurso from './pages/UpdateCurso';
+import Error404 from './pages/Error404';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+    <BrowserRouter>
+      <Routes>
+        <Route path ='/' element={<ListaCursos/>}></Route>
+        <Route path ='/crearCurso' element={<CrearCurso/>}></Route>
+        <Route path ='/updateCurso/:idCurso' element={<UpdateCurso/>}></Route>
+        <Route path ='/*' element= {<Error404/>}></Route>
+      </Routes>
+    
+    </BrowserRouter>
+    </>
   );
 }
 
